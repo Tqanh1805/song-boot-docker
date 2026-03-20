@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trần Quốc Anh | Software Engineer</title>
+    <!-- Montserrat & Outfit Fonts from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #0a0a0a;
+            --mu-red: #da291c; /* Manchester United Red */
+            --mu-yellow: #fbe122;
+            --hutech-blue: #004a99;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #ffffff;
+            --text-dim: #b0b0b0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Particles/Grid Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(218, 41, 28, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(0, 74, 153, 0.15) 0%, transparent 40%),
+                linear-gradient(rgba(10, 10, 10, 0.9), rgba(10, 10, 10, 0.9)),
+                url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-badge {
+            background: linear-gradient(90deg, var(--mu-red), #900);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            animation: fadeInDown 1s ease;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(3rem, 10vw, 6rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #fff, #888);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+
+        .h1-highlight {
+            color: var(--mu-red);
+            -webkit-text-fill-color: var(--mu-red);
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-dim);
+            font-weight: 300;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--mu-red);
+            color: white;
+            box-shadow: 0 10px 20px rgba(218, 41, 28, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(218, 41, 28, 0.5);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--glass-border);
+            color: white;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #fff;
+        }
+
+        /* About & Info Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 5rem 0;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(15px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--mu-red);
+            background: rgba(255, 255, 250, 0.08);
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--mu-red);
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .card p {
+            color: var(--text-dim);
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Special MU Info Section */
+        .mu-section {
+            background: linear-gradient(135deg, #222, #000);
+            border: 2px solid var(--mu-red);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mu-section::after {
+            content: 'MU';
+            position: absolute;
+            right: -20px;
+            bottom: -50px;
+            font-size: 15rem;
+            font-weight: 900;
+            color: rgba(218, 41, 28, 0.05);
+            pointer-events: none;
+        }
+
+        .mu-content h2 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .mu-content .red-highlight {
+            color: var(--mu-red);
+        }
+
+        /* Stats Branding */
+        .stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item h4 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .stat-item span {
+            color: var(--text-dim);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4rem;
+            max-width: 1200px;
+            width: 100%;
+            padding: 0 2rem;
+            margin-top: -2rem;
+        }
+
+        .hero-text {
+            flex: 1.2;
+            text-align: left;
+        }
+
+        .hero-image {
+            flex: 0.8;
+            display: flex;
+            justify-content: center;
+            animation: fadeInRight 1.2s ease;
+        }
+
+        .profile-frame {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            padding: 10px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--mu-red), #500);
+            box-shadow: 0 0 50px rgba(218, 41, 28, 0.4);
+            animation: floatPortrait 6s ease-in-out infinite;
+        }
+
+        .profile-frame::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            bottom: -5px;
+            left: -5px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--mu-red), transparent, var(--mu-yellow));
+            z-index: -1;
+            opacity: 0.5;
+            filter: blur(10px);
+        }
+
+        .profile-pic {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--primary-bg);
+            background: #222;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes floatPortrait {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal-active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 0;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-dim);
+        }
+
+        footer strong {
+            color: #fff;
+        }
+
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column-reverse;
+                text-align: center;
+                margin-top: 5rem;
+                gap: 2rem;
+            }
+            .hero-text {
+                text-align: center;
+            }
+            .profile-frame {
+                width: 250px;
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mu-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            .stats {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="hero-content">
+            <div class="hero-text" style="animation: fadeInUp 1s ease;">
+                <div class="hero-badge">Năm 4 • HUTECH • Software Engineering</div>
+                <h1>TRẦN QUỐC ANH<span class="h1-highlight">.</span></h1>
+                <p class="subtitle">Tôi đam mê xây dựng những ứng dụng phần mềm tuyệt vời và đặc biệt có hứng thú mãnh liệt với thế giới lập trình game.</p>
+                <div class="cta-buttons">
+                    <a href="#about" class="btn btn-primary">Tìm hiểu về tôi</a>
+                    <a href="mailto:contact@quocanh.dev" class="btn btn-outline">Liên hệ ngay</a>
+                </div>
+            </div>
+            
+            <div class="hero-image">
+                <div class="profile-frame">
+                    <img th:src="@{/image/portrait.jfif}" alt="Trần Quốc Anh Portrait" class="profile-pic">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container" id="about">
+        <div class="grid">
+            <!-- School Info -->
+            <div class="card scroll-reveal">
+                <div class="card-icon">🎓</div>
+                <h3>Học Vấn</h3>
+                <p>
+                    Sinh viên năm 4 chuyên ngành <strong>Công nghệ phần mềm</strong> tại <strong>Đại học HUTECH</strong> - Trường Công nghệ TP.HCM.
+                    <br><br>
+                    GPA hiện tại: <span style="color: var(--mu-yellow); font-weight: bold;">3.0 / 4.0</span>
+                </p>
+            </div>
+
+            <!-- Major/Hobby Info -->
+            <div class="card scroll-reveal">
+                <div class="card-icon">🎮</div>
+                <h3>Sở Thích</h3>
+                <p>
+                    Có niềm đam mê đặc biệt với <strong>Lập trình Game</strong>. Tôi luôn tò mò về cách những thế giới ảo được vận hành bởi code và toán học.
+                </p>
+            </div>
+
+            <!-- Location Info -->
+            <div class="card scroll-reveal">
+                <div class="card-icon">📍</div>
+                <h3>Quê Quán</h3>
+                <p>
+                    Sinh ra và lớn lên tại <strong>Thành phố Hồ Chí Minh</strong> sôi động. Đây cũng là nơi tôi đang theo đuổi giấc mơ kỹ sư phần mềm.
+                </p>
+            </div>
+        </div>
+
+        <!-- Special MU Fan Section -->
+        <section class="mu-section scroll-reveal">
+            <div class="mu-content">
+                <h2>THE RED DEVIL <span class="red-highlight">SPIRIT</span></h2>
+                <p>Đặc biệt nhất, tôi là một fan cuồng nhiệt của <strong>Manchester United (MU)</strong>. Tinh thần thép và lịch sử hào hùng của Quỷ Đỏ luôn là nguồn cảm hứng cho tôi trong cuộc sống cũng như trong việc lập trình.</p>
+                <div class="stats">
+                    <div class="stat-item">
+                        <h4>MU</h4>
+                        <span>Loyalty</span>
+                    </div>
+                    <div class="stat-item">
+                        <h4>3.0</h4>
+                        <span>GPA</span>
+                    </div>
+                    <div class="stat-item">
+                        <h4>4</h4>
+                        <span>Year Out</span>
+                    </div>
+                </div>
+            </div>
+            <div class="mu-logo-placeholder" style="flex: 1; text-align: center;">
+                <div style="width: 200px; height: 200px; background: rgba(218, 41, 28, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto; border: 1px dashed var(--mu-red);">
+                    <img src="https://upload.wikimedia.org/wikipedia/vi/thumb/b/b9/Manchester_United_FC_crest.svg/1200px-Manchester_United_FC_crest.svg.png" 
+                         alt="MU Crest" style="width: 120px; filter: drop-shadow(0 0 10px rgba(218, 41, 28, 0.5));">
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 <strong>Trần Quốc Anh</strong>. Thiết kế với sự đam mê của một Dev & một Fan MU.</p>
+            <p style="font-size: 0.8rem; margin-top: 10px;">HUTECH University • Ho Chi Minh City</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal-active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
